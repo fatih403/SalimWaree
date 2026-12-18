@@ -2,7 +2,7 @@
 package com.salimware.module.impl;
 
 import com.salimware.config.BooleanSetting;
-import com.salimweare.config.NumberSetting;
+import com.salimware.config.NumberSetting;
 import com.salimware.module.Category;
 import com.salimware.module.Module;
 
