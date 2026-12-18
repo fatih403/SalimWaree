@@ -32,17 +32,24 @@ public final class ModuleKeybind {
     }
 
     public static void registerDefaults(ModuleManager manager) {
+
         manager.getModule("Auto Sprint").ifPresent(
-                module -> register(module, GLFW.GLFW_KEY_V)
-        );
+                module -> register(module, GLFW.GLFW_KEY_V));
 
         manager.getModule("Elytra Helper").ifPresent(
-                module -> register(module, GLFW.GLFW_KEY_B)
-        );
+                module -> register(module, GLFW.GLFW_KEY_B));
 
         manager.getModule("Target HUD").ifPresent(
-                module -> register(module, GLFW.GLFW_KEY_H)
-        );
+                module -> register(module, GLFW.GLFW_KEY_H));
+
+        manager.getModule("Target Practice").ifPresent(
+                module -> register(module, GLFW.GLFW_KEY_J));
+
+        manager.getModule("Velocity Lab").ifPresent(
+                module -> register(module, GLFW.GLFW_KEY_K));
+
+        manager.getModule("Fake Lag Simulator").ifPresent(
+                module -> register(module, GLFW.GLFW_KEY_L));
     }
 
     public static void update() {
