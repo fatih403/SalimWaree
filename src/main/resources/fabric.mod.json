@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "salimware",
+  "version": "${version}",
+  "name": "SalimWare",
+  "description": "Modular Minecraft 1.21.4 Fabric client with Astolfo-inspired Click GUI, JSON settings, and Polar AntiCheat diagnostic telemetry.",
+  "authors": [
+    "SalimWare Team"
+  ],
+  "contact": {
+    "sources": "https://github.com/salimware/SalimWare"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.salimware.SalimWareClient"
+    ]
+  },
+  "mixins": [
+    "salimware.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
