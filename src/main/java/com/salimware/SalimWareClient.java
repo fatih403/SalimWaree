@@ -3,7 +3,7 @@ package com.salimware;
 
 import com.salimware.config.ConfigManager;
 import com.salimware.config.ConfigKeybind;
-import com.sal imware.config.ConfigSaveHandler;
+import com.salimware.config.ConfigSaveHandler;
 import com.salimware.gui.ClickGuiScreen;
 import com.salimware.hud.ElytraHud;
 import com.salimware.hud.TargetHudRenderer;
@@ -27,6 +27,7 @@ public class SalimWareClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+
         moduleRegistry = new ModuleRegistry();
 
         configManager = new ConfigManager(
@@ -42,7 +43,10 @@ public class SalimWareClient implements ClientModInitializer {
 
         KeybindManager.register();
         ConfigKeybind.register();
-        ModuleKeybind.registerDefaults(moduleRegistry.getModuleManager());
+
+        ModuleKeybind.registerDefaults(
+                moduleRegistry.getModuleManager()
+        );
 
         ElytraHud.register();
         TargetHudRenderer.register();
@@ -50,9 +54,12 @@ public class SalimWareClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(
                 SalimWareClient::onClientTick
         );
+
+        System.out.println("[SalimWare] Initialized!");
     }
 
     private static void onClientTick(MinecraftClient client) {
+
         if (KeybindManager.wasOpenGuiPressed()) {
             client.setScreen(new ClickGuiScreen());
         }
