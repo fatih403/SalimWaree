@@ -1,12 +1,15 @@
+
 {
-"key.categories.salimware": "SalimWare",
-"key.salimware.open_gui": "SalimWare Menüsünü Aç",
-"salimware.category.combat": "Savaş",
-"salimware.category.movement": "Hareket",
-"salimware.category.render": "Görünüm",
-"salimware.category.player": "Oyuncu",
-"salimware.category.misc": "Diğer",
-"salimware.module.auto_sprint": "Otomatik Koşu",
-"salimware.module.elytra_helper": "Elytra Yardımcısı",
-"salimware.module.target_hud": "Hedef HUD"
+  "key.categories.salimware": "SalimWare",
+  "key.salimware.open_gui": "SalimWare Menüsünü Aç",
+  "key.salimware.save_config": "SalimWare Ayarlarını Kaydet",
+  "key.salimware.load_config": "SalimWare Ayarlarını Yükle",
+  "key.salimware.module.auto_sprint": "Otomatik Koşuyu Aç/Kapat",
+  "key.salimware.module.elytra_helper": "Elytra Yardımcısını Aç/Kapat",
+  "key.salimware.module.target_hud": "Hedef HUD'yi Aç/Kapat",
+  "salimware.category.combat": "Savaş",
+  "salimware.category.movement": "Hareket",
+  "salimware.category.render": "Görünüm",
+  "salimware.category.player": "Oyuncu",
+  "salimware.category.misc": "Diğer"
 }
