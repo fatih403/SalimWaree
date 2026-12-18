@@ -4,6 +4,7 @@ package com.salimware;
 import com.salimware.config.ConfigManager;
 import com.salimware.module.ModuleRegistry;
 import com.salimware.module.impl.AutoSprintModule;
+import com.salimware.gui.ClickGuiScreen;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -22,8 +23,6 @@ public class SalimWareClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
 
-        System.out.println("[SalimWare] Initializing...");
-
         moduleRegistry = new ModuleRegistry();
 
         configManager = new ConfigManager(
@@ -34,27 +33,26 @@ public class SalimWareClient implements ClientModInitializer {
         try {
             configManager.load();
         } catch (IOException e) {
-            System.err.println("[SalimWare] Config load failed!");
             e.printStackTrace();
         }
 
         KeybindManager.register();
 
-        ClientTickEvents.END_CLIENT_TICK.register(
-                SalimWareClient::onClientTick
-        );
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
 
-        System.out.println("[SalimWare] Loaded successfully!");
-    }
+            if (KeybindManager.wasOpenGuiPressed()) {
+                client.setScreen(new ClickGuiScreen());
+            }
 
-    private static void onClientTick(MinecraftClient client) {
+            moduleRegistry.getModuleManager()
+                    .getModule("Auto Sprint")
+                    .ifPresent(module -> {
+                        if (module instanceof AutoSprintModule autoSprint) {
+                            autoSprint.tick(client);
+                        }
+                    });
+        });
 
-        moduleRegistry.getModuleManager()
-                .getModule("Auto Sprint")
-                .ifPresent(module -> {
-                    if (module instanceof AutoSprintModule autoSprint) {
-                        autoSprint.tick(client);
-                    }
-                });
+        System.out.println("[SalimWare] Ready!");
     }
 }
