@@ -1,0 +1,9 @@
+{
+"key.categories.salimware": "SalimWare",
+"key.salimware.open_gui": "Open SalimWare GUI",
+"salimware.category.combat": "Combat",
+"salimware.category.movement": "Movement",
+"salimware.category.render": "Render",
+"salimware.category.player": "Player",
+"salimware.category.misc": "Misc"
+}
