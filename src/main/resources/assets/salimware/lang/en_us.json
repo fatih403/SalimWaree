@@ -1,9 +1,15 @@
+
 {
-"key.categories.salimware": "SalimWare",
-"key.salimware.open_gui": "Open SalimWare GUI",
-"salimware.category.combat": "Combat",
-"salimware.category.movement": "Movement",
-"salimware.category.render": "Render",
-"salimware.category.player": "Player",
-"salimware.category.misc": "Misc"
+  "key.categories.salimware": "SalimWare",
+  "key.salimware.open_gui": "Open SalimWare GUI",
+  "key.salimware.save_config": "Save SalimWare Config",
+  "key.salimware.load_config": "Load SalimWare Config",
+  "key.salimware.module.auto_sprint": "Toggle Auto Sprint",
+  "key.salimware.module.elytra_helper": "Toggle Elytra Helper",
+  "key.salimware.module.target_hud": "Toggle Target HUD",
+  "salimware.category.combat": "Combat",
+  "salimware.category.movement": "Movement",
+  "salimware.category.render": "Render",
+  "salimware.category.player": "Player",
+  "salimware.category.misc": "Misc"
 }
