@@ -2,9 +2,11 @@
 package com.salimware;
 
 import com.salimware.config.ConfigManager;
+import com.salimware.gui.ClickGuiScreen;
+import com.salimware.hud.ElytraHud;
+import com.salimware.hud.TargetHudRenderer;
 import com.salimware.module.ModuleRegistry;
 import com.salimware.module.impl.AutoSprintModule;
-import com.salimware.gui.ClickGuiScreen;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -37,22 +39,28 @@ public class SalimWareClient implements ClientModInitializer {
         }
 
         KeybindManager.register();
+        ElytraHud.register();
+        TargetHudRenderer.register();
 
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+        ClientTickEvents.END_CLIENT_TICK.register(
+                SalimWareClient::onClientTick
+        );
 
-            if (KeybindManager.wasOpenGuiPressed()) {
-                client.setScreen(new ClickGuiScreen());
-            }
+        System.out.println("[SalimWare] Initialized!");
+    }
 
-            moduleRegistry.getModuleManager()
-                    .getModule("Auto Sprint")
-                    .ifPresent(module -> {
-                        if (module instanceof AutoSprintModule autoSprint) {
-                            autoSprint.tick(client);
-                        }
-                    });
-        });
+    private static void onClientTick(MinecraftClient client) {
 
-        System.out.println("[SalimWare] Ready!");
+        if (KeybindManager.wasOpenGuiPressed()) {
+            client.setScreen(new ClickGuiScreen());
+        }
+
+        moduleRegistry.getModuleManager()
+                .getModule("Auto Sprint")
+                .ifPresent(module -> {
+                    if (module instanceof AutoSprintModule autoSprint) {
+                        autoSprint.tick(client);
+                    }
+                });
     }
 }
