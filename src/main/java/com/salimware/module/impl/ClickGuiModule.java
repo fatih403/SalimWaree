@@ -1,28 +1,45 @@
+
 package com.salimware.module.impl;
 
-import com.salimware.gui.ClickGuiScreen;
+import com.salimware.config.NumberSetting;
 import com.salimware.module.Category;
 import com.salimware.module.Module;
 import com.salimware.setting.ColorSetting;
 import com.salimware.setting.SliderSetting;
-import net.minecraft.client.MinecraftClient;
 
 public class ClickGuiModule extends Module {
-    private final SliderSetting guiScale = addSetting(new SliderSetting("GUI Scale", "Customizable Click GUI scale", 1.0, 0.7, 1.5, 0.05));
-    private final ColorSetting primaryPurple = addSetting(new ColorSetting("Primary Purple", "Main Astolfo violet accent", 0xFF9D4EDD));
-    private final ColorSetting panelBg = addSetting(new ColorSetting("Panel Background", "Dark obsidian panel fill", 0xE6110D18));
+
+    private final SliderSetting guiScale;
+    private final ColorSetting primaryPurple;
+    private final ColorSetting panelBg;
 
     public ClickGuiModule() {
-        super("click_gui", "Click GUI", "Astolfo-inspired dark purple modular interface", Category.CLIENT);
-    }
+        super("Click GUI", Category.RENDER);
 
-    @Override
-    protected void onEnable() {
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client.player != null && !(client.currentScreen instanceof ClickGuiScreen)) {
-            client.setScreen(new ClickGuiScreen());
-        }
-        setEnabled(false, false);
+        guiScale = new SliderSetting(
+                "GUI Scale",
+                "Customizable Click GUI scale",
+                1.0,
+                0.7,
+                1.5,
+                0.05
+        );
+
+        primaryPurple = new ColorSetting(
+                "Primary Purple",
+                "Main Astolfo violet accent",
+                0xFF9D4EDD
+        );
+
+        panelBg = new ColorSetting(
+                "Panel Background",
+                "Dark obsidian panel fill",
+                0xE6110D18
+        );
+
+        addSetting(guiScale);
+        addSetting(primaryPurple);
+        addSetting(panelBg);
     }
 
     public double getGuiScale() {
@@ -30,10 +47,10 @@ public class ClickGuiModule extends Module {
     }
 
     public int getPrimaryPurple() {
-        return primaryPurple.getValue();
+        return primaryPurple.getColor();
     }
 
-    public int getPanelBg() {
-        return panelBg.getValue();
+    public int getPanelBackground() {
+        return panelBg.getColor();
     }
 }
