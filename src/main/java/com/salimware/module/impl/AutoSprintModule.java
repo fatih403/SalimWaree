@@ -22,14 +22,18 @@ public class AutoSprintModule extends Module {
             return;
         }
 
-        boolean movingForward = client.player.input.pressingForward;
-        boolean movingBackward = client.player.input.pressingBack;
-        boolean movingLeft = client.player.input.pressingLeft;
-        boolean movingRight = client.player.input.pressingRight;
+        boolean forward = client.options.forwardKey.isPressed();
+        boolean backward = client.options.backKey.isPressed();
+        boolean left = client.options.leftKey.isPressed();
+        boolean right = client.options.rightKey.isPressed();
 
-        boolean shouldSprint = omniDirection.isEnabled()
-                ? movingForward || movingBackward || movingLeft || movingRight
-                : movingForward;
+        boolean shouldSprint;
+
+        if (omniDirection.isEnabled()) {
+            shouldSprint = forward || backward || left || right;
+        } else {
+            shouldSprint = forward;
+        }
 
         client.player.setSprinting(shouldSprint);
     }
