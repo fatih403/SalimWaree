@@ -5,6 +5,7 @@ import com.salimware.config.ConfigManager;
 import com.salimware.gui.ClickGuiScreen;
 import com.salimware.hud.ElytraHud;
 import com.salimware.hud.TargetHudRenderer;
+import com.salimware.module.ModuleKeybind;
 import com.salimware.module.ModuleRegistry;
 import com.salimware.module.impl.AutoSprintModule;
 
@@ -39,6 +40,8 @@ public class SalimWareClient implements ClientModInitializer {
         }
 
         KeybindManager.register();
+        ModuleKeybind.registerDefaults(moduleRegistry.getModuleManager());
+
         ElytraHud.register();
         TargetHudRenderer.register();
 
@@ -54,6 +57,8 @@ public class SalimWareClient implements ClientModInitializer {
         if (KeybindManager.wasOpenGuiPressed()) {
             client.setScreen(new ClickGuiScreen());
         }
+
+        ModuleKeybind.update();
 
         moduleRegistry.getModuleManager()
                 .getModule("Auto Sprint")
