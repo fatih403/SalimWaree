@@ -16,6 +16,7 @@ import java.util.Set;
 public final class ModuleKeybind {
 
     private static final Map<Module, KeyBinding> BINDS = new HashMap<>();
+    private static final Map<Module, Integer> KEY_CODES = new HashMap<>();
     private static final Set<Integer> PREVIOUS_KEYS = new HashSet<>();
 
     private static Module bindingModule;
@@ -35,26 +36,27 @@ public final class ModuleKeybind {
         );
 
         BINDS.put(module, binding);
+        KEY_CODES.put(module, defaultKey);
     }
 
     public static void registerDefaults(ModuleManager manager) {
         manager.getModule("Auto Sprint").ifPresent(
-                module -> register(module, GLFW.GLFW_KEY_V));
+                m -> register(m, GLFW.GLFW_KEY_V));
 
         manager.getModule("Elytra Helper").ifPresent(
-                module -> register(module, GLFW.GLFW_KEY_B));
+                m -> register(m, GLFW.GLFW_KEY_B));
 
         manager.getModule("Target HUD").ifPresent(
-                module -> register(module, GLFW.GLFW_KEY_H));
+                m -> register(m, GLFW.GLFW_KEY_H));
 
         manager.getModule("Target Practice").ifPresent(
-                module -> register(module, GLFW.GLFW_KEY_J));
+                m -> register(m, GLFW.GLFW_KEY_J));
 
         manager.getModule("Velocity Lab").ifPresent(
-                module -> register(module, GLFW.GLFW_KEY_K));
+                m -> register(m, GLFW.GLFW_KEY_K));
 
         manager.getModule("Fake Lag Simulator").ifPresent(
-                module -> register(module, GLFW.GLFW_KEY_L));
+                m -> register(m, GLFW.GLFW_KEY_L));
     }
 
     public static void startBinding(Module module) {
@@ -68,15 +70,19 @@ public final class ModuleKeybind {
     }
 
     public static String getBindName(Module module) {
-        KeyBinding binding = BINDS.get(module);
+        Integer key = KEY_CODES.get(module);
 
-        if (binding == null) {
+        if (key == null || key == GLFW.GLFW_KEY_UNKNOWN) {
             return "NONE";
         }
 
-        return binding.getBoundKey()
-                .getLocalizedText()
-                .getString();
+        String name = GLFW.glfwGetKeyName(key, 0);
+
+        if (name != null) {
+            return name.toUpperCase();
+        }
+
+        return "KEY " + key;
     }
 
     public static void update() {
@@ -92,15 +98,18 @@ public final class ModuleKeybind {
             for (int key = GLFW.GLFW_KEY_SPACE;
                  key <= GLFW.GLFW_KEY_LAST; key++) {
 
-                boolean down = GLFW.glfwGetKey(window, key) == GLFW.GLFW_PRESS;
-                boolean wasDown = PREVIOUS_KEYS.contains(key);
+                boolean down =
+                        GLFW.glfwGetKey(window, key) == GLFW.GLFW_PRESS;
 
-                if (down && !wasDown) {
+                if (down && !PREVIOUS_KEYS.contains(key)) {
                     if (key == GLFW.GLFW_KEY_ESCAPE) {
                         bindingModule = null;
                     } else {
-                        KeyBinding binding = BINDS.get(bindingModule);
-                        binding.setBoundKey(InputUtil.fromKeyCode(key, 0));
+                        BINDS.get(bindingModule).setBoundKey(
+                                InputUtil.fromKeyCode(key, 0)
+                        );
+
+                        KEY_CODES.put(bindingModule, key);
                         KeyBinding.updateKeysByCode();
                         bindingModule = null;
                     }
@@ -119,6 +128,7 @@ public final class ModuleKeybind {
 
         for (int key = GLFW.GLFW_KEY_SPACE;
              key <= GLFW.GLFW_KEY_LAST; key++) {
+
             if (GLFW.glfwGetKey(window, key) == GLFW.GLFW_PRESS) {
                 PREVIOUS_KEYS.add(key);
             }
